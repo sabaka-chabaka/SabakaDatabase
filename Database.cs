@@ -6,7 +6,10 @@ public class Database
 {
     public List<DatabaseMember> Members;
 
-    void Init() => Members = new();
+    public Database()
+    {
+        Members = new();
+    }
     
     public void AddMember(DatabaseMember member)
     {
@@ -29,7 +32,7 @@ public class Database
         File.WriteAllText(path, json);
     }
     
-    public void  Load(string path)
+    public void Load(string path)
     {
         var json = File.ReadAllText(path);
         Members.Clear();
